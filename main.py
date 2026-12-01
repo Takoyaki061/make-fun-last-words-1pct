@@ -16,6 +16,11 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer requires 1-200 UTF-8 chars, not only
+    # whitespace. Fail loudly here rather than shipping an invalid entry.
+    stripped = LINE.strip()
+    if not stripped or len(LINE) > 200:
+        raise SystemExit(f"entry line invalid: {len(LINE)} chars")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
